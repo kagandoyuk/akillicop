@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e3b25">
+<title>Akıllı Çöp</title>
+<meta name="claude:search" content="Akıllı Çöp adlı geri dönüşüm puan uygulaması. Kullanıcı hesap açar, plastik, kağıt, metal ve cam atıklarını kaydeder, puan, seviye, rozet ve sıralama görür. Yeşil tonlarda, telefon için tasarlanmış bir sayfadır.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f9d55'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%99%BB%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f8f4;--card:#fff;--ink:#14231b;--muted:#5f6f66;--line:#e0e9e3;--soft:#eef4f0;--green2:#e3f4ea;--red:#d64545;--g:#1f9d55;--gd:#0e3b25}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1511;--card:#18201b;--ink:#e8f0ea;--muted:#9bab9f;--line:#27322b;--soft:#202a24;--green2:#1b3426}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+#mainV{flex:1}
+.small{font-size:12px;color:var(--muted)}
+.apauth{padding:26px 18px;background:linear-gradient(#0e3b25,#1f9d55 55%,var(--bg) 100%);min-height:100vh;min-height:100dvh;text-align:center}
+.apauth .lg{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:38px;margin:14px auto 8px}
+.apauth h2{color:#fff;font-size:28px;margin:0}.apauth p{color:rgba(255,255,255,.85);margin:2px 0 20px}
+.apc{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:left}
+.apc input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-top:8px}
+.apbtn{width:100%;margin-top:12px;border:0;border-radius:16px;background:var(--g);color:#fff;font-size:16px;font-weight:700;padding:14px;cursor:pointer}
+.aplink{background:none;border:0;color:var(--g);font-size:13px;margin-top:8px;cursor:pointer;width:100%}
+.aperr{color:var(--red);font-size:13px;margin-top:8px;min-height:16px}
+.aph{background:linear-gradient(#0e3b25,#1f9d55);color:#fff;padding:20px;border-radius:0 0 28px 28px;text-align:left}
+.aph .big{font-size:46px;font-weight:800;line-height:1.1}.aph .chips span{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 12px;font-size:13px;margin:8px 6px 0 0}
+.apb{padding:0 14px 14px}.apb h3{font-size:16px;margin:18px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}.sum b{display:block;font-size:16px}.sum span,.kg span{font-size:11.5px;color:var(--muted)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kg .n{display:block;font-size:26px;margin-top:6px}.kg .dot{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.lrow:last-child{border:0}.lrow div{flex:1}.lrow small{display:block;color:var(--muted);font-size:12px}.lrow b{color:var(--g)}
+.rk{display:flex;gap:8px;padding:8px;font-size:14px}.rk.me{background:var(--green2);border-radius:10px;font-weight:700}.rk span:nth-child(2){flex:1}
+.apav{width:80px;height:80px;border-radius:50%;background:#fff;color:#0e3b25;font-weight:800;font-size:28px;display:grid;place-items:center;margin:0 auto 8px}
+.aph.c{text-align:center}.pbar{height:8px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden;margin-top:10px}.pbar i{display:block;height:100%;background:#fff}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bd{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:11px;opacity:.4}.bd.got{opacity:1;background:var(--green2);font-weight:600}.bd b{display:block;font-size:26px}
+.tst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tst button,.apout{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 2px;cursor:pointer;font-size:12.5px}
+.apout{width:100%;margin-top:8px;font-size:14px}.apout.red{color:var(--red)}
+.bnav{position:sticky;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.bnav button{flex:1;border:0;background:none;color:var(--muted);padding:13px 4px;font-size:14px;cursor:pointer}.bnav button.on{color:var(--g);font-weight:700}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="apauth" id="authV"><div class="lg">🗑️</div><h2>Akıllı Çöp</h2><p>Geri dönüştür, puan kazan</p>
+    <div class="apc"><b id="apHead" style="font-size:20px">Hesap oluştur</b>
+      <input id="apAd" type="text" placeholder="Ad" autocomplete="given-name"><input id="apSoy" type="text" placeholder="Soyad" autocomplete="family-name"><input id="apPw" type="password" placeholder="Şifre" autocomplete="current-password">
+      <div class="aperr" id="apErr"></div><button class="apbtn" id="apSubmit">Hesap Oluştur</button><button class="aplink" id="apToggle"></button>
+      <div class="small" style="margin-top:6px">Hesabın bu telefonun tarayıcısında saklanır. Şifre düz metin değil, tuzlu PBKDF2 hash olarak kaydedilir.</div></div></div>
+  <div id="mainV" hidden></div>
+  <div class="bnav" id="bnav" hidden><button id="nHome">🏠 Ana ekran</button><button id="nProf">👤 Profil</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAP=15;
+const CAT={plastik:{ad:'Plastik',c:'#f2c200',p:10,e:'🟡'},kagit:{ad:'Kağıt',c:'#2f7bd0',p:8,e:'🔵'},metal:{ad:'Metal',c:'#8a94a6',p:15,e:'⚪'},cam:{ad:'Cam',c:'#2fa56b',p:12,e:'🟢'}};
+const BINS=['plastik','kagit','metal','cam'];
+const LEVELS=[[0,'🌱','Tohum'],[300,'🌿','Fidan'],[800,'🌳','Ağaç'],[1500,'🌲','Orman Koruyucusu']];
+function levelOf(e){let L=LEVELS[0],n=null;for(let i=0;i<LEVELS.length;i++){if(e>=LEVELS[i][0]){L=LEVELS[i];n=LEVELS[i+1]||null;}}return {L,n};}
+const BADGES=[
+ {e:'🌱',ad:'İlk Geri Dönüşüm',f:s=>s.total>=1},{e:'🧴',ad:'Plastik Avcısı',f:s=>s.byCat.plastik>=10},
+ {e:'📚',ad:'Kağıt Dostu',f:s=>s.byCat.kagit>=10},{e:'🥫',ad:'Metal Ustası',f:s=>s.byCat.metal>=10},
+ {e:'🍾',ad:'Cam Kahramanı',f:s=>s.byCat.cam>=10},{e:'💯',ad:'50 Atık Geri Dönüştürüldü',f:s=>s.total>=50}];
+
+/* ---- Hesap veritabanı: tarayıcıda (localStorage), şifreler hash'li ---- */
+const AP={mem:{},s:null,
+ all(){try{const v=localStorage.getItem('kanat_acc');return v?JSON.parse(v):{};}catch(e){return AP.mem;}},
+ put(a){AP.mem=a;try{localStorage.setItem('kanat_acc',JSON.stringify(a));}catch(e){}},
+ sess(){try{return localStorage.getItem('kanat_sess')||AP.s;}catch(e){return AP.s;}},
+ setSess(k){AP.s=k;try{if(k)localStorage.setItem('kanat_sess',k);else localStorage.removeItem('kanat_sess');}catch(e){}}};
+let appCreate=true,appView='home';
+const akey=(a,s)=>(a+' '+s).trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+const b64=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const dayStr=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+async function hashPw(pw,salt){
+  if(!(window.crypto&&crypto.subtle))throw new Error('Bu tarayıcı güvenli şifre saklamayı desteklemiyor. Dosyayı Chrome ile aç.');
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:150000},k,256));
+}
+AP.record=(key,kat,ad)=>{const a=AP.all(),u=a[key];if(!u)return null;const p=u.profil,d=dayStr();
+  if(p.day!==d){p.day=d;p.todayCount=0;p.todayPoints=0;}
+  p.total++;p.byCat[kat]=(p.byCat[kat]||0)+1;let pts=0;
+  if(p.todayCount<CAP){pts=CAT[kat].p;p.todayCount++;p.todayPoints+=pts;p.points+=pts;}
+  p.log.unshift({k:kat,pts,ad,t:Date.now()});p.log=p.log.slice(0,30);AP.put(a);return pts;};
+$('apSubmit').onclick=async()=>{
+  const ad=$('apAd').value.trim(),so=$('apSoy').value.trim(),pw=$('apPw').value,er=$('apErr');er.textContent='';
+  if(!ad||!so||!pw){er.textContent='⚠️ Lütfen ad, soyad ve şifre alanlarını doldur.';return;}
+  if(appCreate&&pw.length<4){er.textContent='⚠️ Şifre en az 4 karakter olmalı.';return;}
+  try{const a=AP.all(),k=akey(ad,so);
+    if(appCreate){
+      if(a[k]){er.textContent='⚠️ Bu ad ve soyadla bir hesap zaten var. Giriş yap.';return;}
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      a[k]={ad,soyad:so,salt:b64(salt),hash:await hashPw(pw,salt),profil:{total:0,points:0,byCat:{plastik:0,kagit:0,metal:0,cam:0},day:dayStr(),todayCount:0,todayPoints:0,log:[]}};AP.put(a);
+    }else{
+      const u=a[k];if(!u){er.textContent='⚠️ Böyle bir hesap yok.';return;}
+      if(await hashPw(pw,unb64(u.salt))!==u.hash){er.textContent='⚠️ Şifre yanlış.';return;}
+    }
+    AP.setSess(k);$('apPw').value='';appView='home';renderApp();
+  }catch(e){er.textContent='⚠️ '+e.message;}
+};
+$('apToggle').onclick=()=>{appCreate=!appCreate;$('apErr').textContent='';renderApp();};
+$('nHome').onclick=()=>{appView='home';renderApp();scrollTo(0,0);};$('nProf').onclick=()=>{appView='prof';renderApp();scrollTo(0,0);};
+function renderApp(){
+  const k=AP.sess(),a=AP.all(),u=a[k];
+  $('authV').hidden=!!u;$('mainV').hidden=!u;$('bnav').hidden=!u;
+  if(!u){$('apSubmit').textContent=appCreate?'Hesap Oluştur':'Giriş Yap';$('apHead').textContent=appCreate?'Hesap oluştur':'Giriş yap';
+    $('apToggle').textContent=appCreate?'Zaten hesabın var mı? Giriş yap':'Hesabın yok mu? Hesap oluştur';return;}
+  const p=u.profil;if(p.day!==dayStr()){p.todayCount=0;p.todayPoints=0;}
+  const sorted=Object.entries(a).sort((x,y)=>y[1].profil.points-x[1].profil.points),rank=sorted.findIndex(e=>e[0]===k)+1;
+  const {L,n}=levelOf(p.points);
+  $('nHome').className=appView==='home'?'on':'';$('nProf').className=appView==='prof'?'on':'';
+  const kat=BINS.map(c=>`<div class="apc"><span class="dot" style="background:${CAT[c].c}33">${CAT[c].e}</span><b class="n">${p.byCat[c]||0}</b><span>${CAT[c].ad} · adet</span></div>`).join('');
+  if(appView==='home'){
+    const lg=p.log.slice(0,6).map(l=>`<div class="lrow"><span style="font-size:22px">${CAT[l.k]?CAT[l.k].e:'♻️'}</span><div>${esc(l.ad)}<small>${CAT[l.k]?CAT[l.k].ad:''} · ${new Date(l.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><b>${l.pts>0?'+'+l.pts:'0'}</b></div>`).join('')||'<div class="small">Henüz geri dönüşüm yok. Aşağıdan atık ekleyebilirsin.</div>';
+    const top=sorted.slice(0,5).map((e,i)=>`<div class="rk ${e[0]===k?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><span>${esc(e[1].ad)} ${esc(e[1].soyad.charAt(0))}.${e[0]===k?' (sen)':''}</span><span>${e[1].profil.points} puan</span></div>`).join('');
+    $('mainV').innerHTML=`<div class="aph"><div>Merhaba, ${esc(u.ad)} 👋</div><div class="big">${p.points}</div><div>toplam puan</div><div class="chips"><span>🏅 Sıralaman: ${rank}/${sorted.length}</span><span>🔥 Bugün ${p.todayCount}/${CAP}</span></div></div>
+    <div class="apb"><h3>Geri dönüşüm istatistikleri</h3><div class="apc sum"><div><b>♻️ ${p.total}</b><span>toplam atık</span></div><div><b>⭐ ${p.todayPoints}</b><span>bugünkü puan</span></div><div><b>${L[1]}</b><span>${L[2]}</span></div></div>
+    <h3>Atık türleri</h3><div class="kg">${kat}</div><h3>Son geri dönüşümler</h3><div class="apc">${lg}</div><h3>Sıralama</h3><div class="apc">${top}</div>
+    <h3>Atık ekle</h3><div class="apc"><div class="small" style="margin-bottom:6px">Geri dönüştürdüğün atığın türüne dokun. Günde en fazla ${CAP} puanlı atık sayılır.</div><div class="tst">${BINS.map(c=>`<button data-k="${c}">${CAT[c].e}<br>${CAT[c].ad}<br>+${CAT[c].p}</button>`).join('')}</div></div></div>`;
+    document.querySelectorAll('#mainV [data-k]').forEach(b=>b.onclick=()=>{AP.record(k,b.dataset.k,'Elle eklenen atık');renderApp();});
+  }else{
+    $('mainV').innerHTML=`<div class="aph c"><div class="apav">${esc((u.ad.charAt(0)+u.soyad.charAt(0)).toLocaleUpperCase('tr-TR'))}</div><div style="font-size:22px;font-weight:700">${esc(u.ad)} ${esc(u.soyad)}</div><div>${L[1]} ${L[2]}</div><div class="pbar"><i style="width:${n?(p.points-L[0])/(n[0]-L[0])*100:100}%"></i></div><div class="small" style="color:rgba(255,255,255,.8);margin-top:4px">${n?`Sonraki seviye ${n[1]} ${n[2]}: ${n[0]-p.points} puan kaldı`:'En yüksek seviye!'}</div></div>
+    <div class="apb"><h3>Özet</h3><div class="apc sum"><div><b>♻️ ${p.total}</b><span>toplam geri dönüşüm</span></div><div><b>🏆 ${p.points}</b><span>toplam puan</span></div><div><b>⭐ ${p.todayPoints}</b><span>günlük puan</span></div></div>
+    <h3>Geri dönüşüm miktarları</h3><div class="kg">${kat}</div><h3>Rozetler</h3><div class="bgs">${BADGES.map(b=>`<div class="bd ${b.f(p)?'got':''}"><b>${b.e}</b>${b.ad}</div>`).join('')}</div>
+    <h3>Hesap</h3><div class="apc"><button class="apout" id="apExp">📤 Yedek kodunu kopyala</button><button class="apout" id="apImp">📥 Yedek kodunu yükle</button><div class="small" id="apMsg" style="margin-top:6px">Tarayıcı verisi silinirse hesabını yedek koduyla geri getirebilirsin.</div><button class="apout red" id="apOut">Çıkış yap</button></div></div>`;
+    $('apOut').onclick=()=>{AP.setSess(null);appView='home';renderApp();};
+    $('apExp').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(AP.all()))));
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(()=>{$('apMsg').textContent='✅ Yedek kodu kopyalandı. Bir yere yapıştırıp sakla.';}).catch(()=>prompt('Yedek kodu (kopyala):',c));else prompt('Yedek kodu (kopyala):',c);};
+    $('apImp').onclick=()=>{const c=prompt('Yedek kodunu yapıştır:');if(!c)return;
+      try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim())))),a=AP.all();
+        Object.keys(o).forEach(x=>{const v=o[x];if(x==='__proto__'||!v||!v.hash||!v.salt||!v.profil||!v.profil.byCat)return;if(!a[x]||v.profil.points>=a[x].profil.points)a[x]=v;});
+        AP.put(a);$('apMsg').textContent='✅ Yedek yüklendi.';renderApp();}catch(e){$('apMsg').textContent='❌ Yedek kodu geçersiz.';}};
+  }
+}
+renderApp();
+</script>
+</body>
+</html>
